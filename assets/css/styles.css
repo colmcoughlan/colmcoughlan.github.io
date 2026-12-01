@@ -544,3 +544,29 @@ iframe {
     width: 1360px;
   }
 }
+/* Press & Publications Section */
+.press .group-title {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #999;
+  margin: 0 0 15px;
+}
+.press .item + .group-title {
+  margin-top: 10px;
+  padding-top: 25px;
+  border-top: 1px solid #f3f3f3;
+}
+.press .item {
+  margin-bottom: 20px;
+}
+.press .item .title .meta {
+  display: block;
+  font-size: 13px;
+  font-weight: normal;
+  color: #999;
+}
+.press .item .summary {
+  margin-bottom: 0;
+}
