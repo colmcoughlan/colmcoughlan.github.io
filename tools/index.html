@@ -6,7 +6,7 @@
     <!-- Meta -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Text tools that run in your browser: word and character count, JSON validation and formatting, base64 and gzip decoding">
+    <meta name="description" content="Text tools that run in your browser: word and character count, JSON formatting, JWT decoding, timestamp conversion, base64, gzip and SHA hashes">
     <meta name="author" content="Colm Coughlan">
     <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
     <link href='https://fonts.googleapis.com/css?family=Lato:300,400,300italic,400italic' rel='stylesheet' type='text/css'>
@@ -64,34 +64,60 @@
     <div class="container sections-wrapper">
         <section class="tools section">
             <div class="section-inner">
-                <p><a href="/"><i class="fa fa-arrow-left"></i> Back to main page</a></p>
+                <p class="back"><a href="/"><i class="fa fa-arrow-left"></i> Back to main page</a></p>
                 <h2 class="heading">Tools</h2>
                 <div class="content">
-                    <p>Everything here runs locally on your browser. Nothing is sent to any server.</p>
+                    <p class="intro">Paste some text below. JSON, JWTs and timestamps are recognised automatically.
+                        Everything runs in your browser, so nothing you enter is sent anywhere.</p>
 
-                    <label for="tool-input">Input</label>
-                    <textarea id="tool-input" class="form-control" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type or paste text here"></textarea>
+                    <div class="box-header">
+                        <label for="tool-input">Input</label>
+                        <ul class="stats list-inline">
+                            <li>Words: <strong id="word-count">0</strong></li>
+                            <li>Characters: <strong id="char-count">0</strong></li>
+                            <li id="input-status" class="input-status" hidden></li>
+                        </ul>
+                    </div>
+                    <textarea id="tool-input" class="form-control" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type or paste text here"></textarea>
+                    <p id="json-error" class="message text-danger"></p>
 
-                    <ul class="stats list-inline">
-                        <li>Words: <strong id="word-count">0</strong></li>
-                        <li>Characters: <strong id="char-count">0</strong></li>
-                        <li>JSON: <strong id="json-status">-</strong></li>
-                    </ul>
-
-                    <div class="actions">
-                        <button type="button" class="btn btn-cta-primary" data-action="pretty">Pretty print JSON</button>
-                        <button type="button" class="btn btn-cta-primary" data-action="encode">Base64 encode</button>
-                        <button type="button" class="btn btn-cta-primary" data-action="decode">Base64 decode</button>
-                        <button type="button" class="btn btn-cta-primary" data-action="gunzip">Base64 decode + ungzip</button>
+                    <div class="action-groups">
+                        <div class="action-group" role="group" aria-labelledby="group-read">
+                            <h3 id="group-read">JSON and JWT</h3>
+                            <button type="button" class="tool-btn" data-action="pretty">Pretty print</button>
+                            <button type="button" class="tool-btn" data-action="jwt">Decode JWT</button>
+                        </div>
+                        <div class="action-group" role="group" aria-labelledby="group-base64">
+                            <h3 id="group-base64">Base64</h3>
+                            <button type="button" class="tool-btn" data-action="encode">Encode</button>
+                            <button type="button" class="tool-btn" data-action="decode">Decode</button>
+                        </div>
+                        <div class="action-group" role="group" aria-labelledby="group-gzip">
+                            <h3 id="group-gzip">Gzip + Base64</h3>
+                            <button type="button" class="tool-btn" data-action="gzip">Gzip + encode</button>
+                            <button type="button" class="tool-btn" data-action="gunzip">Decode + ungzip</button>
+                        </div>
+                        <div class="action-group" role="group" aria-labelledby="group-hash">
+                            <h3 id="group-hash">Hash</h3>
+                            <button type="button" class="tool-btn" data-action="sha256">SHA-256</button>
+                            <button type="button" class="tool-btn" data-action="sha512">SHA-512</button>
+                        </div>
                     </div>
 
-                    <label for="tool-output">Output</label>
+                    <div class="box-header">
+                        <label for="tool-output">Output</label>
+                        <div class="output-actions">
+                            <button type="button" class="tool-btn" id="reuse-output" disabled>Use as input</button>
+                            <button type="button" class="tool-btn" id="copy-output" disabled>Copy</button>
+                        </div>
+                    </div>
+                    <textarea id="tool-output" class="form-control" rows="12" spellcheck="false" readonly placeholder="Results appear here"></textarea>
                     <p id="tool-message" class="message" role="status"></p>
-                    <textarea id="tool-output" class="form-control" rows="12" spellcheck="false" readonly></textarea>
 
-                    <div class="actions">
-                        <button type="button" class="btn btn-cta-secondary" id="copy-output" disabled>Copy</button>
-                        <button type="button" class="btn btn-cta-secondary" id="reuse-output" disabled>Use as input</button>
+                    <div class="clock">
+                        <span class="clock-label" id="clock-label">Current time (ms)</span>
+                        <span class="clock-value" id="clock-value" role="timer" aria-labelledby="clock-label"></span>
+                        <button type="button" class="tool-btn" id="copy-time">Copy</button>
                     </div>
                 </div>
                 <!--//content-->
