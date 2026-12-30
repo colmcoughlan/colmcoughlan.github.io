@@ -73,8 +73,8 @@
                     <div class="box-header">
                         <label for="tool-input">Input</label>
                         <ul class="stats list-inline">
-                            <li>Words: <strong id="word-count">0</strong></li>
-                            <li>Characters: <strong id="char-count">0</strong></li>
+                            <li><strong id="word-count">0</strong> <span id="word-label">words</span></li>
+                            <li><strong id="char-count">0</strong> <span id="char-label">characters</span></li>
                             <li id="input-status" class="input-status" hidden></li>
                         </ul>
                     </div>
@@ -106,6 +106,9 @@
 
                     <div class="box-header">
                         <label for="tool-output">Output</label>
+                        <ul class="stats list-inline" id="output-stats" hidden>
+                            <li><strong id="output-count">0</strong> <span id="output-label">characters</span></li>
+                        </ul>
                         <div class="output-actions">
                             <button type="button" class="tool-btn" id="reuse-output" disabled>Use as input</button>
                             <button type="button" class="tool-btn" id="copy-output" disabled>Copy</button>

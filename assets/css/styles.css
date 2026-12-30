@@ -640,13 +640,20 @@ iframe {
 .tools .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  align-items: center;
+  gap: 4px 18px;
   margin: 0;
   color: #5f6b77;
   font-size: 14px;
 }
 .tools .stats > li {
   padding: 0;
+}
+.tools .stats strong {
+  color: #085078;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  line-height: 1.2;
 }
 .tools .stats > .input-status {
   padding: 1px 8px;
@@ -698,6 +705,9 @@ iframe {
 .tools .clock .tool-btn,
 .tools .output-actions .tool-btn {
   margin: 0;
+}
+.tools #output-stats {
+  margin-right: auto;
 }
 .tools .output-actions {
   display: flex;

@@ -260,6 +260,8 @@
         message.textContent = note || '';
         message.classList.remove('text-danger');
         copyButton.disabled = reuseButton.disabled = !text;
+        byId('output-stats').hidden = !text;
+        showCount('output', countCharacters(text));
         actionButtons.forEach(function (button) {
             button.classList.toggle('active', button.dataset.action === action);
         });
@@ -294,13 +296,24 @@
         return '';
     }
 
+    var countLabels = { word: 'word', char: 'character', output: 'character' };
+
+    // Counts code points, so an emoji such as a smiley is one character, not two
+    function countCharacters(text) {
+        return Array.from(text).length;
+    }
+
+    function showCount(type, count) {
+        byId(type + '-count').textContent = count.toLocaleString();
+        byId(type + '-label').textContent = countLabels[type] + (count === 1 ? '' : 's');
+    }
+
     function onInput() {
         currentRun++;
         var text = input.value;
 
-        byId('word-count').textContent = (text.match(/\S+/g) || []).length.toLocaleString();
-        // Counts code points, so an emoji such as a smiley is one character, not two
-        byId('char-count').textContent = Array.from(text).length.toLocaleString();
+        showCount('word', (text.match(/\S+/g) || []).length);
+        showCount('char', countCharacters(text));
 
         var isJson = false;
         var error = '';
